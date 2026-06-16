@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+  <title>Squid Game 3D — Red Light, Green Light</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <div id="bg-pulse"></div>
+
+  <!-- MAIN MENU -->
+  <section id="screen-menu" class="screen active">
+    <div class="panel">
+      <h1 class="title"><span class="shape circle"></span>SQUID GAME 3D<span class="shape triangle"></span></h1>
+      <p class="subtitle">RED LIGHT, GREEN LIGHT</p>
+
+      <input id="input-name" maxlength="16" type="text" placeholder="Your name" />
+
+      <button id="btn-quick-play" class="btn btn-primary">Quick Play</button>
+
+      <div class="divider">or</div>
+
+      <button id="btn-create-room" class="btn">Create Room</button>
+
+      <div class="join-row">
+        <input id="input-join-code" maxlength="6" type="text" placeholder="ROOM CODE" autocomplete="off" />
+        <button id="btn-join-room" class="btn">Join</button>
+      </div>
+
+      <p id="menu-error" class="error-text"></p>
+    </div>
+  </section>
+
+  <!-- LOBBY -->
+  <section id="screen-lobby" class="screen">
+    <div class="panel">
+      <h2>Lobby</h2>
+      <div class="room-code-row">
+        <span>ROOM CODE</span>
+        <strong id="lobby-code">------</strong>
+        <button id="btn-copy-code" class="btn-small">Copy</button>
+      </div>
+      <div class="lobby-stats">
+        <div><span id="lobby-count">0</span> / <span id="lobby-capacity">50</span> players</div>
+        <div>Starts in <span id="lobby-timer">60</span>s</div>
+      </div>
+      <p class="hint">Share the room code with friends. Empty seats fill with bots when the timer ends or the room fills up.</p>
+      <ul id="lobby-player-list" class="player-list"></ul>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section id="screen-countdown" class="screen">
+    <div class="countdown-number" id="countdown-number">3</div>
+  </section>
+
+  <!-- GAME -->
+  <section id="screen-game" class="screen">
+    <div id="canvas-container"></div>
+
+    <div id="hud">
+      <div id="light-banner" class="light-banner green">GREEN LIGHT</div>
+      <div id="hud-top-right">
+        <div>Time left: <span id="hud-time">4:00</span></div>
+        <div>Alive: <span id="hud-alive">0</span></div>
+        <div>Distance: <span id="hud-distance">0</span>m</div>
+      </div>
+      <div id="controls-hint">WASD / Arrow keys to move &mdash; freeze on RED LIGHT</div>
+    </div>
+
+    <div id="eliminated-overlay" class="overlay hidden">
+      <div class="overlay-text red">ELIMINATED</div>
+      <div class="overlay-sub">You moved during the red light. Spectating...</div>
+    </div>
+
+    <div id="finished-overlay" class="overlay hidden">
+      <div class="overlay-text green">YOU SURVIVED!</div>
+      <div class="overlay-sub">You reached the finish line.</div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="screen-results" class="screen">
+    <div class="panel">
+      <h2>Game Over</h2>
+      <ol id="results-list" class="player-list"></ol>
+      <button id="btn-play-again" class="btn btn-primary">Back to Menu</button>
+    </div>
+  </section>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="importmap">
+    { "imports": { "three": "/vendor/three/three.module.js" } }
+  </script>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
